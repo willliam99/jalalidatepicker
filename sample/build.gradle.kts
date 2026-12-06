@@ -11,6 +11,7 @@ plugins {
 android {
     namespace = "com.xeniac.jalalidatepickerdemo"
     compileSdk = libs.versions.android.compileSdk.get().toInt()
+    compileSdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
     buildToolsVersion = libs.versions.android.buildToolsVersion.get()
 
     defaultConfig {
