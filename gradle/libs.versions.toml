@@ -7,14 +7,16 @@ android-targetSdk = "37"
 #noinspection UnusedVersionCatalogEntry
 android-compileSdk = "37"
 #noinspection UnusedVersionCatalogEntry
+android-compileSdkMinor = "2"
+#noinspection UnusedVersionCatalogEntry
 android-buildToolsVersion = "37.0.0"
 
 desugar_jdk_libs = "2.1.5"
-coreKtx = "1.19.0"
+coreKtx = "1.19.1"
 appcompat = "1.8.0"
-kotlinxSerializationJson = "1.11.0"
+kotlinxSerializationJson = "1.13.0"
 kotlinxDatetime = "0.8.0"
-compose-bom = "2026.09.00"
+compose-bom = "2026.12.00"
 activityCompose = "1.13.0"
 
 # Plugins
