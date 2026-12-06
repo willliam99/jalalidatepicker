@@ -21,7 +21,7 @@ activityCompose = "1.13.0"
 
 # Plugins
 agp = "9.5.3"
-kotlin = "2.4.20"
+kotlin = "2.5.0"
 
 [libraries]
 # Java 8+ API Desugaring Support
