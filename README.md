@@ -22,7 +22,7 @@ Built for the Persian (Jalali / Shamsi) calendar, it lets users pick a date thro
 ## Supported platforms
 | Platform | Status |
 |----------|--------|
-| Android (minSdk 23) | ✅ Supported |
+| Android (minSdk 24) | ✅ Supported |
 | Desktop JVM (Windows, macOS, Linux) | ✅ Supported |
 | iOS | Not yet available |
 
