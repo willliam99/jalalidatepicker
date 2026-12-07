@@ -20,7 +20,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Msi, TargetFormat.Dmg, TargetFormat.Deb)
             packageName = "com.willliam99.jalalidatepickerdemo"
-            packageVersion = "1.1.1"
+            packageVersion = "2.0.0"
         }
     }
 }
