@@ -1,14 +1,30 @@
-# Jalali Date Picker
-![JitPack](https://img.shields.io/jitpack/version/com.github.willliam99/jalalidatepicker)&nbsp;![GitHub](https://img.shields.io/github/license/willliam99/JalaliDatePicker)&nbsp;![platform](https://img.shields.io/badge/platform-android-success)
+# Compose Multiplatform Jalali Date Picker
+![JitPack](https://img.shields.io/jitpack/version/com.github.willliam99/jalalidatepicker)&nbsp;![GitHub](https://img.shields.io/github/license/willliam99/jalalidatepicker)&nbsp;![platform](https://img.shields.io/badge/platform-android%20%7C%20desktop%20%7C%20web-red)
 
-**Jalali Date Picker** is a highly customizable and user-friendly date picker component designed for **Android Jetpack Compose**.<br>
-Tailored specifically for the Persian (Jalali) calendar, it empowers users to select dates effortlessly through an elegant, modern interface.<br>
-The library offers a seamless experience with fluid animations, intuitive controls, and a sleek design, making it an ideal choice for developers seeking to enhance their apps with a visually appealing and culturally relevant date selection tool.
+**Jalali Date Picker** is a highly customizable and user-friendly date picker for **Compose Multiplatform**.<br>
+Built for the Persian (Jalali / Shamsi) calendar, it lets users pick a date through a smooth, modern wheel interface, and it works on **Android**, and **Desktop** (Windows, macOS, Linux) from a single code base.
+
 <p align="center">
   <img src="/resources/record_english.gif" width="33%" alt="Jalali Date Picker - English Interface"/>
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="/resources/record_persian.gif" width="33%" alt="Jalali Date Picker - Persian Interface"/>
 </p>
+
+## Features
+* Persian (Jalali) calendar with built-in Gregorian to Jalali conversion
+* Wheel-style picker with smooth scrolling, written entirely in Compose
+* One shared implementation for Android, and Desktop
+* English and Persian labels, chosen automatically from the system locale
+* Show or hide the year, month and day wheels independently
+* Limit the selectable years, and allow or block future dates
+* Customizable text style and dividers
+
+## Supported platforms
+| Platform | Status |
+|----------|--------|
+| Android (minSdk 23) | ✅ Supported |
+| Desktop JVM (Windows, macOS, Linux) | ✅ Supported |
+| iOS | Not yet available |
 
 ## Installation
 ### 1. Add the JitPack repository to your `settings.gradle.kts`:
@@ -42,30 +58,78 @@ dependencyResolutionManagement {
 ```
 </details>
 
-### 2. Add the dependency to your app module's `build.gradle.kts` file:
+### 2. Add the dependency:
+Use the same coordinates for every project type. Gradle picks the right platform artifact automatically.
+
 <details open>
-<summary><b>Kotlin DSL</b></summary>
-  
+<summary><b>Compose Multiplatform / Kotlin Multiplatform project</b></summary>
+
+In the `build.gradle.kts` of your shared module:
+
 ```kotlin
-dependencies {
-    implementation("com.github.willliam99:jalalidatepicker:1.1.1")
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("com.github.willliam99:jalalidatepicker:2.0.0")
+        }
+    }
 }
 ```
 </details>
 
 <details>
-<summary><b>Groovy</b></summary>
+<summary><b>Android-only project</b></summary>
 
+In your app module's `build.gradle.kts`:
+
+```kotlin
+dependencies {
+    implementation("com.github.willliam99:jalalidatepicker:2.0.0")
+}
+```
+
+Groovy:
 ```groovy
 dependencies {
-    implementation 'com.github.willliam99:jalalidatepicker:1.1.1'
+    implementation 'com.github.willliam99:jalalidatepicker:2.0.0'
+}
+```
+</details>
+
+<details>
+<summary><b>Desktop-only (Kotlin/JVM) project</b></summary>
+
+```kotlin
+dependencies {
+    implementation("com.github.willliam99:jalalidatepicker:2.0.0")
+}
+```
+</details>
+
+<details>
+<summary><b>Android apps with minSdk below 26</b></summary>
+
+The library uses `kotlinx-datetime`, which needs core library desugaring on Android API levels below 26:
+
+```kotlin
+android {
+    compileOptions {
+        isCoreLibraryDesugaringEnabled = true
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
 }
 ```
 </details>
 
 ## Usage
-Simply use the `JalaliDatePicker` composable:
+Use the `JalaliDatePicker` composable:
+
 ```kotlin
+import com.willliam99.jalalidatepicker.JalaliDatePicker
+
 JalaliDatePicker(
     onSelectedDateChange = { newSelectedDate ->
         val (year, month, day) = newSelectedDate
@@ -75,24 +139,70 @@ JalaliDatePicker(
 )
 ```
 
-</br>Tailor the `JalaliDatePicker` to your needs with these parameters:
- * `initialSelectedDate`: The initial selected date in the Gregorian calendar.
- * `selectableYearsRange`: An optional range of years that can be selected.
- * `isSelectFromFutureEnabled`: If `false`, the maximum selectable date will be the current date. If `true`, future dates can be selected.
- * `datePickerDefaults`: Configuration options for the date picker, such as the number of selectable years and future years.
- * `dividersHeight`: The height of the dividers between the date picker wheels.
- * `dividersColor`: The color of the dividers.
- * `textStyle`: The text style to use for the date picker labels.
- * `showMonthNumber`: If `true`, the month number will be displayed along with the month name.
- * `showYearWheel`: If `true`, the year wheel will be displayed.
- * `showMonthWheel`: If `true`, the month wheel will be displayed.
- * `showDayWheel`: If `true`, the day wheel will be displayed.
- * `onSelectedDateChange`: A callback that is invoked when the selected date changes.
+### Customization
+```kotlin
+JalaliDatePicker(
+    onSelectedDateChange = { selectedDate = it },
+    isSelectFromFutureEnabled = true,
+    showMonthNumber = true,
+    dividersColor = MaterialTheme.colorScheme.outline,
+    textStyle = MaterialTheme.typography.titleLarge,
+    modifier = Modifier.fillMaxWidth()
+)
+```
+
+Show only the year and month:
+```kotlin
+JalaliDatePicker(
+    onSelectedDateChange = { selectedDate = it },
+    showDayWheel = false,
+    modifier = Modifier.fillMaxWidth()
+)
+```
+
+### Keeping the selection across configuration changes
+`SelectedJalaliDate` is a plain data class. Pass the provided `Saver` to `rememberSaveable` to keep it across Android configuration changes and process death:
+
+```kotlin
+var selectedDate by rememberSaveable(stateSaver = SelectedJalaliDate.Saver) {
+    mutableStateOf(SelectedJalaliDate(0, 0, 0)) // initial placeholder
+}
+```
+
+### Parameters
+| Parameter | Description |
+|-----------|-------------|
+| `onSelectedDateChange` | Callback invoked when the selected date changes. |
+| `initialSelectedDate` | The initial selected date, in the Gregorian calendar. |
+| `selectableYearsRange` | An optional range of years that can be selected. |
+| `isSelectFromFutureEnabled` | If `false`, the maximum selectable date is the current date. If `true`, future dates can be selected. |
+| `datePickerDefaults` | Configuration options such as the number of selectable years and future years. |
+| `dividersHeight` | Height of the dividers between the wheels. |
+| `dividersColor` | Color of the dividers. |
+| `textStyle` | Text style used for the picker labels. |
+| `showMonthNumber` | If `true`, the month number is shown next to the month name. |
+| `showYearWheel` | If `true`, the year wheel is displayed. |
+| `showMonthWheel` | If `true`, the month wheel is displayed. |
+| `showDayWheel` | If `true`, the day wheel is displayed. |
+| `modifier` | Modifier applied to the picker. |
+
+## Sample app
+The repository includes a sample for Android and Desktop:
+
+```bash
+./gradlew :sample:androidApp:installDebug   # Android device or emulator
+./gradlew :sample:desktopApp:run            # Desktop window
+```
 
 ## Contribution
-We welcome any contributions from the community!<br>
-Found a bug or have a feature idea? Please open an [issue](https://github.com/willliam99/JalaliDatePicker/issues) on our GitHub repository to let us know.<br>
-Ready to contribute code? Simply fork the repository and submit a pull request.
+Contributions of every size are welcome: bug fixes, new features, translations, documentation, and platform support.
+
+* **Report a bug or request a feature:** open an [issue](https://github.com/willliam99/JalaliDatePicker/issues). For bugs, include the library version, the platform (Android version or desktop OS) and steps to reproduce.
+* **Contribute code:**
+    1. Fork the repository and create a branch from `main`.
+    2. Make your change and run the tests with `./gradlew :jalalidatepicker:jvmTest`.
+    3. Check your change in the sample app on Android and Desktop.
+    4. Open a pull request that describes what changed and why.
 
 ## License
-This project is licensed under the [MIT License](LICENSE).
+This project is released under the [MIT License](LICENSE). You are free to use, modify and distribute it in personal and commercial projects.

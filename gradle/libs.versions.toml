@@ -1,54 +1,70 @@
 [versions]
 # Gradle
 #noinspection UnusedVersionCatalogEntry
-android-minSdk = "23"
+android-minSdk = "24"
 #noinspection UnusedVersionCatalogEntry
 android-targetSdk = "37"
 #noinspection UnusedVersionCatalogEntry
 android-compileSdk = "37"
 #noinspection UnusedVersionCatalogEntry
+android-compileSdkMinor = "2"
+#noinspection UnusedVersionCatalogEntry
 android-buildToolsVersion = "37.0.0"
 
-desugar_jdk_libs = "2.1.5"
-coreKtx = "1.19.0"
-appcompat = "1.8.0"
-kotlinxSerializationJson = "1.11.0"
-kotlinxDatetime = "0.8.0"
-compose-bom = "2026.09.00"
-activityCompose = "1.13.0"
+# Android
+android-desugarJdkLibs = "2.1.5"
+androidx-core = "1.19.1"
+androidx-appcompat = "1.8.0"
+androidx-activityCompose = "1.13.0"
+
+# Common
+kotlinx-serializationJson = "1.13.0"
+kotlinx-datetime = "0.8.0"
+kotlinx-coroutines = "1.11.0"
+compose-multiplatform = "1.13.0"
+compose-material3 = "1.13.0"
 
 # Plugins
-agp = "9.4.1"
-kotlin = "2.4.20"
+agp = "9.5.3"
+kotlin = "2.5.0"
 
 [libraries]
-# Java 8+ API Desugaring Support
-desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
+# Java 8+ API Desugaring Support (Android app, kotlinx-datetime needs it below API 26)
+android-desugarJdkLibs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "android-desugarJdkLibs" }
 
-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
-kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerializationJson" }
-kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
+# Common Essentials
+kotlinx-serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serializationJson" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
+kotlinx-coroutinesSwing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 
-# Jetpack Compose
-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
-compose-ui = { group = "androidx.compose.ui", name = "ui" }
-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+# Common Jetpack Compose Multiplatform
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "compose-material3" } # Material Design 3
+compose-componentsResources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose-multiplatform" }
+
+# Android Essentials
+androidx-core = { module = "androidx.core:core-ktx", version.ref = "androidx-core" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appcompat" }
+
+# Android Jetpack Compose
+androidx-activityCompose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" } # Compose Integration with Activities
 
 
 [bundles]
-sample-essentials = ["core-ktx", "appcompat", "kotlinx-serialization-json", "kotlinx-datetime"]
-sample-compose = ["compose-ui", "compose-material3", "compose-ui-tooling-preview", "compose-ui-tooling", "activity-compose"]
-library-essentials = ["kotlinx-serialization-json", "kotlinx-datetime"]
-library-compose = ["compose-ui", "compose-material3"]
+common-essentials = ["kotlinx-serializationJson", "kotlinx-datetime"]
+common-compose = ["compose-runtime", "compose-foundation", "compose-ui", "compose-material3", "compose-componentsResources"]
+androidx-essentials = ["androidx-core", "androidx-appcompat"]
+
 
 [plugins]
-android-application = { id = "com.android.application", version.ref = "agp" }
-android-library = { id = "com.android.library", version.ref = "agp" }
-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
-compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
-maven-publish = { id = "maven-publish" }
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidKmpLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+kotlinParcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "kotlin" }
+mavenPublish = { id = "maven-publish" }

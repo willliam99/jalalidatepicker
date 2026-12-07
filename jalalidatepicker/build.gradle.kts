@@ -1,74 +1,61 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    alias(libs.plugins.android.library)
-    alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.kotlin.parcelize)
-    alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.maven.publish)
+    alias(libs.plugins.androidKmpLibrary)
+    alias(libs.plugins.kotlinMultiplatform)
+    alias(libs.plugins.composeMultiplatform)
+    alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.kotlinSerialization)
+    alias(libs.plugins.mavenPublish)
 }
 
-android {
-    namespace = "com.xeniac.jalalidatepicker"
-    compileSdk = libs.versions.android.compileSdk.get().toInt()
-    buildToolsVersion = libs.versions.android.buildToolsVersion.get()
+group = "com.github.willliam99"
+version = "2.0.0"
 
-    defaultConfig {
-        minSdk = libs.versions.android.minSdk.get().toInt()
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles("consumer-rules.pro")
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
-    }
-
-    buildFeatures {
-        compose = true
-        resValues = true
-    }
-
-    compileOptions {
-        // Java 8+ API Desugaring Support
-        isCoreLibraryDesugaringEnabled = true
-
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
-    }
-
-    publishing {
-        singleVariant("release") {
-            withSourcesJar()
-        }
-    }
-}
-
-dependencies {
-    // Java 8+ API Desugaring Support
-    coreLibraryDesugaring(libs.desugar.jdk.libs)
-
-    implementation(libs.bundles.library.essentials)
-
-    // Jetpack Compose
-    implementation(platform(libs.compose.bom))
-    implementation(libs.bundles.library.compose)
-}
-
-afterEvaluate {
-    publishing {
-        publications {
-            register<MavenPublication>("release") {
-                groupId = "com.github.willliam99"
-                artifactId = "jalalidatepicker"
-                version = "1.1.1"
-
-                from(components["release"])
+kotlin {
+    android {
+        namespace = "com.willliam99.jalalidatepicker"
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
             }
         }
+        minSdk = libs.versions.android.minSdk.get().toInt()
+        buildToolsVersion = libs.versions.android.buildToolsVersion.get()
+
+        androidResources {
+            enable = true
+        }
+
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
+
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_21)
+        }
     }
+
+    jvm { // desktop: Windows / Linux / macOS
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_21)
+        }
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation(libs.bundles.common.essentials)
+            implementation(libs.bundles.common.compose)
+        }
+
+        commonTest.dependencies {
+            implementation(kotlin("test"))
+        }
+    }
+}
+
+compose.resources {
+    packageOfResClass = "com.willliam99.jalalidatepicker.resources"
+    publicResClass = false
+    generateResClass = always
 }
