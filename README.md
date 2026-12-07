@@ -1,5 +1,5 @@
 # Compose Multiplatform Jalali Date Picker
-![JitPack](https://img.shields.io/jitpack/version/com.github.willliam99/jalalidatepicker)&nbsp;![GitHub](https://img.shields.io/github/license/willliam99/jalalidatepicker)&nbsp;![platform](https://img.shields.io/badge/platform-android%20%7C%20desktop%20%7C%20web-red)
+![JitPack](https://img.shields.io/jitpack/version/com.github.willliam99/jalalidatepicker)&nbsp;![GitHub](https://img.shields.io/github/license/willliam99/jalalidatepicker)&nbsp;![platform](https://img.shields.io/badge/platform-android%20%7C%20desktop-red)
 
 **Jalali Date Picker** is a highly customizable and user-friendly date picker for **Compose Multiplatform**.<br>
 Built for the Persian (Jalali / Shamsi) calendar, it lets users pick a date through a smooth, modern wheel interface, and it works on **Android**, and **Desktop** (Windows, macOS, Linux) from a single code base.
