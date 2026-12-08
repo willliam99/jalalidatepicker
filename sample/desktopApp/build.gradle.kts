@@ -1,4 +1,5 @@
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+import org.jetbrains.compose.reload.gradle.ComposeHotRun
 
 plugins {
     alias(libs.plugins.kotlinJvm)
@@ -23,4 +24,8 @@ compose.desktop {
             packageVersion = "2.0.0"
         }
     }
+}
+
+tasks.withType<ComposeHotRun>().configureEach {
+    mainClass.set("com.willliam99.jalalidatepickerdemo.MainKt")
 }
