@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "com.github.willliam99"
-version = "2.0.0"
+version = "2.0.1"
 
 kotlin {
     android {

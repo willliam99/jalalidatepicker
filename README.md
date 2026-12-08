@@ -71,7 +71,7 @@ In the `build.gradle.kts` of your shared module:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.willliam99:jalalidatepicker:2.0.0")
+            implementation("com.github.willliam99:jalalidatepicker:2.0.1")
         }
     }
 }
@@ -85,14 +85,14 @@ In your app module's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.github.willliam99:jalalidatepicker:2.0.0")
+    implementation("com.github.willliam99:jalalidatepicker:2.0.1")
 }
 ```
 
 Groovy:
 ```groovy
 dependencies {
-    implementation 'com.github.willliam99:jalalidatepicker:2.0.0'
+    implementation 'com.github.willliam99:jalalidatepicker:2.0.1'
 }
 ```
 </details>
@@ -122,7 +122,7 @@ On Web, the month names are loaded asynchronously by Compose resources, so the m
 
 ```kotlin
 dependencies {
-  implementation("com.github.willliam99:jalalidatepicker:2.0.0")
+  implementation("com.github.willliam99:jalalidatepicker:2.0.1")
 }
 ```
 </details>
