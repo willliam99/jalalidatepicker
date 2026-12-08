@@ -20,14 +20,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.willliam99.jalalidatepicker.JalaliDatePicker
 import com.willliam99.jalalidatepicker.models.SelectedJalaliDate
 import com.willliam99.jalalidatepickerdemo.ui.theme.JalaliDatePickerDemoTheme
 
-// TODO: IMPLEMENT PREVIEW
-//@Preview
+@Preview
 @Composable
 fun App() {
     JalaliDatePickerDemoTheme {
@@ -92,10 +92,10 @@ private fun JalaliDatePickerDemo(
     }
 }
 
-//@Preview(showBackground = true)
-//@Composable
-//fun JalaliDatePickerDemoPreview() {
-//    JalaliDatePickerTheme {
-//        JalaliDatePickerDemo()
-//    }
-//}
+@Preview(showBackground = true)
+@Composable
+fun JalaliDatePickerDemoPreview() {
+    JalaliDatePickerDemoTheme {
+        JalaliDatePickerDemo()
+    }
+}
