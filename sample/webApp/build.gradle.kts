@@ -6,21 +6,12 @@ plugins {
 
 kotlin {
     js {
-        browser {
-            commonWebpackConfig {
-                outputFileName = "webApp.js"
-            }
-        }
+        browser()
         binaries.executable()
     }
 
     wasmJs {
-        outputModuleName.set("webApp")
-        browser {
-            commonWebpackConfig {
-                outputFileName = "webApp.js"
-            }
-        }
+        browser()
         binaries.executable()
     }
 

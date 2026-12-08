@@ -17,6 +17,7 @@ captures
 !*.xcworkspace/contents.xcworkspacedata
 **/xcshareddata/WorkspaceSettings.xcsettings
 node_modules/
+/kotlin-js-store
 /sample/androidApp/release
 /sample/androidApp/debug
 /sample/androidApp/obfuscation
