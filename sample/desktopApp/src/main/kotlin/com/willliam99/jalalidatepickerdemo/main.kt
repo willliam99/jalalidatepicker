@@ -6,7 +6,8 @@ import androidx.compose.ui.window.application
 fun main() = application {
     Window(
         onCloseRequest = ::exitApplication,
-        title = "Jalali Date Picker (Demo)",
+        alwaysOnTop = true,
+        title = "Jalali Date Picker (Demo)"
     ) {
         App()
     }

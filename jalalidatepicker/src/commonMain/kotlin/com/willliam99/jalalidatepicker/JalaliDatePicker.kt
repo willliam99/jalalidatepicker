@@ -166,7 +166,10 @@ fun JalaliDatePicker(
                     )
                 },
                 label = { monthNumber ->
-                    val monthName = monthNames[monthNumber - 1]
+                    val monthName = monthNames.getOrElse(
+                        index = monthNumber - 1,
+                        defaultValue = { "" }
+                    )
                     when {
                         showMonthNumber -> "$monthName / $monthNumber"
                         else -> monthName

@@ -1,8 +1,8 @@
 # Compose Multiplatform Jalali Date Picker
-![JitPack](https://img.shields.io/jitpack/version/com.github.willliam99/jalalidatepicker)&nbsp;![GitHub](https://img.shields.io/github/license/willliam99/jalalidatepicker)&nbsp;![platform](https://img.shields.io/badge/platform-android%20%7C%20desktop%20%7C%20web-red)
+![JitPack](https://img.shields.io/jitpack/version/com.github.willliam99/jalalidatepicker)&nbsp;![GitHub](https://img.shields.io/github/license/willliam99/jalalidatepicker)&nbsp;![platform](https://img.shields.io/badge/platform-android%20%7C%20ios%20%7C%20desktop%20%7C%20web-red)
 
 **Jalali Date Picker** is a highly customizable and user-friendly date picker for **Compose Multiplatform**.<br>
-Built for the Persian (Jalali / Shamsi) calendar, it lets users pick a date through a smooth, modern wheel interface, and it works on **Android**, and **Desktop** (Windows, macOS, Linux) from a single code base.
+Built for the Persian (Jalali / Shamsi) calendar, it lets users pick a date through a smooth, modern wheel interface, and it works on **Android**, **iOS**, **Desktop** (Windows, macOS, Linux), and **Web** (Wasm and JS) from a single code base.
 
 <p align="center">
   <img src="/resources/record_english.gif" width="33%" alt="Jalali Date Picker - English Interface"/>
@@ -22,9 +22,10 @@ Built for the Persian (Jalali / Shamsi) calendar, it lets users pick a date thro
 ## Supported platforms
 | Platform | Status |
 |----------|--------|
-| Android (minSdk 23) | ✅ Supported |
+| Android (minSdk 24) | ✅ Supported |
 | Desktop JVM (Windows, macOS, Linux) | ✅ Supported |
-| iOS | Not yet available |
+| iOS (iosArm64, iosSimulatorArm64) | ✅ Supported |
+| Web (wasmJs, js) | ✅ Supported |
 
 ## Installation
 ### 1. Add the JitPack repository to your `settings.gradle.kts`:
@@ -70,7 +71,7 @@ In the `build.gradle.kts` of your shared module:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.willliam99:jalalidatepicker:2.0.0")
+            implementation("com.github.willliam99:jalalidatepicker:2.0.1")
         }
     }
 }
@@ -84,16 +85,36 @@ In your app module's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.github.willliam99:jalalidatepicker:2.0.0")
+    implementation("com.github.willliam99:jalalidatepicker:2.0.1")
 }
 ```
 
 Groovy:
 ```groovy
 dependencies {
-    implementation 'com.github.willliam99:jalalidatepicker:2.0.0'
+    implementation 'com.github.willliam99:jalalidatepicker:2.0.1'
 }
 ```
+</details>
+
+<details>
+<summary><b>iOS and Web</b></summary>
+
+No extra setup. Add the dependency to `commonMain` as shown above and enable the targets in your shared module:
+
+```kotlin
+kotlin {
+    iosArm64()
+    iosSimulatorArm64()
+
+    js { browser() }
+
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs { browser() }
+}
+```
+
+On Web, the month names are loaded asynchronously by Compose resources, so the month wheel can be blank for the first frame.
 </details>
 
 <details>
@@ -101,7 +122,7 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("com.github.willliam99:jalalidatepicker:2.0.0")
+  implementation("com.github.willliam99:jalalidatepicker:2.0.1")
 }
 ```
 </details>
@@ -187,12 +208,17 @@ var selectedDate by rememberSaveable(stateSaver = SelectedJalaliDate.Saver) {
 | `modifier` | Modifier applied to the picker. |
 
 ## Sample app
-The repository includes a sample for Android and Desktop:
+The repository includes a sample for Android, iOS, Desktop and Web. The UI lives in `:sample:shared`, and each platform has a thin launcher module:
 
-```bash
-./gradlew :sample:androidApp:installDebug   # Android device or emulator
-./gradlew :sample:desktopApp:run            # Desktop window
-```
+| Platform | Module | How to run |
+|----------|--------|------------|
+| Android | `:sample:androidApp` | `./gradlew :sample:androidApp:installDebug` |
+| Desktop | `:sample:desktopApp` | `./gradlew :sample:desktopApp:run` |
+| Web (Wasm) | `:sample:webApp` | `./gradlew :sample:webApp:wasmJsBrowserDevelopmentRun` |
+| Web (JS) | `:sample:webApp` | `./gradlew :sample:webApp:jsBrowserDevelopmentRun` |
+| iOS | `sample/iosApp` | Open `sample/iosApp/iosApp.xcodeproj` in Xcode and run, or use the iOS run configuration in Android Studio |
+
+For a physical iPhone, set `TEAM_ID` in `sample/iosApp/Configuration/Config.xcconfig`. The iOS Simulator doesn't need it. Building for iOS requires a Mac with Xcode.
 
 ## Contribution
 Contributions of every size are welcome: bug fixes, new features, translations, documentation, and platform support.
@@ -201,7 +227,7 @@ Contributions of every size are welcome: bug fixes, new features, translations, 
 * **Contribute code:**
     1. Fork the repository and create a branch from `main`.
     2. Make your change and run the tests with `./gradlew :jalalidatepicker:jvmTest`.
-    3. Check your change in the sample app on Android and Desktop.
+    3. Check your change in the sample app on Android, Desktop, iOS, and Web if it touches UI or platform behavior.
     4. Open a pull request that describes what changed and why.
 
 ## License
