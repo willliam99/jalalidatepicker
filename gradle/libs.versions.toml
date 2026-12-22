@@ -13,12 +13,12 @@ android-buildToolsVersion = "37.0.0"
 
 # Android
 android-desugarJdkLibs = "2.1.5"
-androidx-core = "1.19.1"
+androidx-core = "1.20.0"
 androidx-appcompat = "1.8.0"
-androidx-activityCompose = "1.13.0"
+androidx-activityCompose = "1.13.1"
 
 # Common
-kotlinx-serializationJson = "1.13.0"
+kotlinx-serialization = "1.13.0"
 kotlinx-datetime = "0.8.0"
 kotlinx-coroutines = "1.11.0"
 compose-multiplatform = "1.13.0"
@@ -27,13 +27,15 @@ compose-material3 = "1.13.0"
 # Plugins
 agp = "9.5.3"
 kotlin = "2.5.0"
+mavenPublish = "0.37.0"
 
 [libraries]
 # Java 8+ API Desugaring Support (Android app, kotlinx-datetime needs it below API 26)
 android-desugarJdkLibs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "android-desugarJdkLibs" }
 
 # Common Essentials
-kotlinx-serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serializationJson" }
+kotlinx-serializationCore = { module = "org.jetbrains.kotlinx:kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
+kotlinx-serializationJson = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
 kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
 kotlinx-coroutinesSwing = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-swing", version.ref = "kotlinx-coroutines" }
 
@@ -55,7 +57,7 @@ androidx-activityCompose = { module = "androidx.activity:activity-compose", vers
 
 
 [bundles]
-common-essentials = ["kotlinx-serializationJson", "kotlinx-datetime"]
+common-essentials = ["kotlinx-serializationCore", "kotlinx-serializationJson", "kotlinx-datetime"]
 common-compose = ["compose-runtime", "compose-foundation", "compose-ui", "compose-material3", "compose-componentsResources"]
 androidx-essentials = ["androidx-core", "androidx-appcompat"]
 
@@ -68,4 +70,4 @@ kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
 kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-mavenPublish = { id = "maven-publish" }
+mavenPublish = { id = "com.vanniktech.maven.publish", version.ref = "mavenPublish" }
