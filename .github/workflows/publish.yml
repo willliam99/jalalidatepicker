@@ -14,7 +14,6 @@ jobs:
         with:
           distribution: oracle
           java-version: 25
-      - run: chmod +x gradlew
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew :jalalidatepicker:jvmTest
       - run: ./gradlew :jalalidatepicker:publishToMavenCentral
