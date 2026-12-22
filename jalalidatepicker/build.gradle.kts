@@ -9,8 +9,8 @@ plugins {
     alias(libs.plugins.mavenPublish)
 }
 
-group = "com.github.willliam99"
-version = "2.0.1"
+group = "io.github.willliam99"
+version = "2.0.2"
 
 kotlin {
     android {
@@ -47,12 +47,10 @@ kotlin {
 
     js {
         browser()
-        binaries.executable()
     }
 
     wasmJs {
         browser()
-        binaries.executable()
     }
 
     sourceSets {
@@ -71,4 +69,43 @@ compose.resources {
     packageOfResClass = "com.willliam99.jalalidatepicker.resources"
     publicResClass = false
     generateResClass = always
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+
+    if (providers.gradleProperty("signingInMemoryKey").isPresent) {
+        signAllPublications()
+    }
+
+    coordinates(group.toString(), "jalalidatepicker", version.toString())
+
+    pom {
+        name.set("Jalali Date Picker")
+        description.set("Jalali Date Picker is a highly customizable and user-friendly date picker for Compose Multiplatform.")
+        inceptionYear.set("2025")
+        url.set("https://github.com/willliam99/jalalidatepicker")
+
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/licenses/MIT")
+                distribution.set("repo")
+            }
+        }
+
+        developers {
+            developer {
+                id.set("willliam99")
+                name.set("William J. Gates")
+                url.set("https://github.com/willliam99")
+            }
+        }
+
+        scm {
+            url.set("https://github.com/willliam99/jalalidatepicker")
+            connection.set("scm:git:git://github.com/willliam99/jalalidatepicker.git")
+            developerConnection.set("scm:git:ssh://git@github.com/willliam99/jalalidatepicker.git")
+        }
+    }
 }

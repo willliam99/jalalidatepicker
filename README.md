@@ -1,5 +1,5 @@
 # Compose Multiplatform Jalali Date Picker
-![JitPack](https://img.shields.io/jitpack/version/com.github.willliam99/jalalidatepicker)&nbsp;![GitHub](https://img.shields.io/github/license/willliam99/jalalidatepicker)&nbsp;![platform](https://img.shields.io/badge/platform-android%20%7C%20ios%20%7C%20desktop%20%7C%20web-red)
+![Maven Central](https://img.shields.io/maven-central/v/io.github.willliam99/jalalidatepicker)&nbsp;![GitHub](https://img.shields.io/github/license/willliam99/jalalidatepicker)&nbsp;![platform](https://img.shields.io/badge/platform-android%20%7C%20ios%20%7C%20desktop%20%7C%20web-red)
 
 **Jalali Date Picker** is a highly customizable and user-friendly date picker for **Compose Multiplatform**.<br>
 Built for the Persian (Jalali / Shamsi) calendar, it lets users pick a date through a smooth, modern wheel interface, and it works on **Android**, **iOS**, **Desktop** (Windows, macOS, Linux), and **Web** (Wasm and JS) from a single code base.
@@ -28,7 +28,7 @@ Built for the Persian (Jalali / Shamsi) calendar, it lets users pick a date thro
 | Web (wasmJs, js) | ✅ Supported |
 
 ## Installation
-### 1. Add the JitPack repository to your `settings.gradle.kts`:
+### 1. Add the `MavenCentral()` repository to your `settings.gradle.kts`:
 <details open>
 <summary><b>Kotlin DSL</b></summary>
 
@@ -38,7 +38,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url = uri("https://jitpack.io") }
     }
 }
 ```
@@ -53,7 +52,6 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven { url 'https://jitpack.io' }
     }
 }
 ```
@@ -71,7 +69,7 @@ In the `build.gradle.kts` of your shared module:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.willliam99.jalalidatepicker:jalalidatepicker:2.0.1")
+            implementation("io.github.willliam99:jalalidatepicker:2.0.2")
         }
     }
 }
@@ -85,14 +83,14 @@ In your app module's `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.github.willliam99.jalalidatepicker:jalalidatepicker:2.0.1")
+    implementation("io.github.willliam99:jalalidatepicker:2.0.2")
 }
 ```
 
 Groovy:
 ```groovy
 dependencies {
-    implementation 'com.github.willliam99.jalalidatepicker:jalalidatepicker:2.0.1'
+    implementation 'io.github.willliam99:jalalidatepicker:2.0.2'
 }
 ```
 </details>
@@ -122,7 +120,7 @@ On Web, the month names are loaded asynchronously by Compose resources, so the m
 
 ```kotlin
 dependencies {
-  implementation("com.github.willliam99.jalalidatepicker:jalalidatepicker:2.0.1")
+  implementation("io.github.willliam99:jalalidatepicker:2.0.2")
 }
 ```
 </details>
