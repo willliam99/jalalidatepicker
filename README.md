@@ -28,7 +28,7 @@ Built for the Persian (Jalali / Shamsi) calendar, it lets users pick a date thro
 | Web (wasmJs, js) | ✅ Supported |
 
 ## Installation
-### 1. Add the `MavenCentral()` repository to your `settings.gradle.kts`:
+### 1. Add the `mavenCentral()` repository to your `settings.gradle.kts`:
 <details open>
 <summary><b>Kotlin DSL</b></summary>
 
